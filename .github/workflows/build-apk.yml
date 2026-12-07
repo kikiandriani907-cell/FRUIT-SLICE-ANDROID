@@ -1,4 +1,4 @@
-name: Build Play Store AAB
+name: Build Play Store AAB & APK
 
 on:
   push:
