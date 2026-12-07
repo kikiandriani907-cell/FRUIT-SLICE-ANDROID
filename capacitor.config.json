@@ -1,0 +1,9 @@
+{
+  "appId": "com.fruitslice.arcade",
+  "appName": "Fruit Slice",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#060f20"
+  }
+}
