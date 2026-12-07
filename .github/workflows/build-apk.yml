@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Play Store AAB
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build-aab:
     runs-on: ubuntu-latest
 
     steps:
@@ -36,14 +36,22 @@ jobs:
         run: |
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/g' android/app/src/main/AndroidManifest.xml
 
-      - name: Build Debug APK
+      - name: Decode Release Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/release.keystore
+
+      - name: Build Signed Release AAB
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file=release.keystore \
+            -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD }} \
+            -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
+            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
 
-      - name: Upload APK Artifact
+      - name: Upload Play Store AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Fruit-Slice-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Fruit-Slice-PlayStore-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
