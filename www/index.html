@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09152b" />
-  <title>FRUIT SLICE - Arcade HTML5 Game</title>
+  <title>FRUIT SLICE - Realistic Arcade Game</title>
   <style>
     * {
       box-sizing: border-box;
@@ -598,7 +598,7 @@
       </div>
 
       <div class="logo-container">
-        <div class="logo-badge">ARCADE EDITION</div>
+        <div class="logo-badge">REALISTIC ARCADE</div>
         <h1 class="game-title">FRUIT<span>SLICE</span></h1>
       </div>
 
@@ -846,63 +846,57 @@
 
       const FRUIT_TYPES = [
         {
-          name: 'Semangka',
-          radius: 42,
+          id: 'watermelon',
+          name: 'Semangka Bulat',
+          radius: 44,
           outer: '#15803d',
-          stripe: '#052e16',
           inner: '#f43f5e',
-          juice: '#fb7185',
-          seeds: true,
+          juice: '#e11d48',
           coins: 2
         },
         {
-          name: 'Jeruk',
-          radius: 34,
+          id: 'orange',
+          name: 'Jeruk Sunkist',
+          radius: 36,
           outer: '#f97316',
-          stripe: '#ea580c',
-          inner: '#fdba74',
-          juice: '#fb923c',
-          seeds: false,
+          inner: '#fb923c',
+          juice: '#f97316',
           coins: 1
         },
         {
+          id: 'apple',
           name: 'Apel Merah',
-          radius: 35,
+          radius: 37,
           outer: '#dc2626',
-          stripe: '#991b1b',
           inner: '#fef3c7',
           juice: '#ef4444',
-          seeds: true,
           coins: 1
         },
         {
-          name: 'Lemon',
-          radius: 32,
+          id: 'melon',
+          name: 'Melon Kuning',
+          radius: 38,
           outer: '#eab308',
-          stripe: '#ca8a04',
-          inner: '#fef9c3',
+          inner: '#fef08a',
           juice: '#facc15',
-          seeds: false,
           coins: 1
         },
         {
-          name: 'Kiwi',
-          radius: 31,
+          id: 'kiwi',
+          name: 'Kiwi Bulat',
+          radius: 34,
           outer: '#78350f',
-          stripe: '#451a03',
           inner: '#84cc16',
-          juice: '#a3e635',
-          seeds: true,
+          juice: '#65a30d',
           coins: 2
         },
         {
-          name: 'Blueberry Jumbo',
-          radius: 33,
-          outer: '#2563eb',
-          stripe: '#1e3a8a',
-          inner: '#93c5fd',
-          juice: '#60a5fa',
-          seeds: false,
+          id: 'coconut',
+          name: 'Kelapa Muda',
+          radius: 39,
+          outer: '#451a03',
+          inner: '#f8fafc',
+          juice: '#e2e8f0',
           coins: 2
         }
       ];
@@ -1032,22 +1026,22 @@
           osc.start(now);
           osc.stop(now + 0.15);
 
-          const bufferSize = this.ctx.sampleRate * 0.12;
+          const bufferSize = this.ctx.sampleRate * 0.14;
           const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
           const data = buffer.getChannelData(0);
           for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.5);
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.4);
           }
           const noise = this.ctx.createBufferSource();
           noise.buffer = buffer;
 
           const filter = this.ctx.createBiquadFilter();
-          filter.type = 'highpass';
-          filter.frequency.value = 1400;
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
 
           const nGain = this.ctx.createGain();
-          nGain.gain.setValueAtTime(0.16, now);
-          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          nGain.gain.setValueAtTime(0.18, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
           noise.connect(filter);
           filter.connect(nGain);
@@ -1276,7 +1270,7 @@
             vy: -25 - Math.random() * 35,
             rot: Math.random() * Math.PI * 2,
             vRot: (Math.random() - 0.5) * 1.6,
-            scale: 0.75 + Math.random() * 0.35
+            scale: 0.78 + Math.random() * 0.32
           });
         }
       }
@@ -1413,13 +1407,13 @@
         for (let side of [-1, 1]) {
           fruitHalves.push({
             type: fruit.type,
-            x: fruit.x + perpX * side * 8,
-            y: fruit.y + perpY * side * 8,
-            vx: fruit.vx + perpX * side * 135,
-            vy: fruit.vy - 55,
+            x: fruit.x + perpX * side * 9,
+            y: fruit.y + perpY * side * 9,
+            vx: fruit.vx + perpX * side * 145,
+            vy: fruit.vy - 60,
             gravity: fruit.gravity,
             rot: angle,
-            vRot: side * (3.5 + Math.random() * 2.5),
+            vRot: side * (3.2 + Math.random() * 2.4),
             side,
             alpha: 1
           });
@@ -1428,29 +1422,29 @@
         splashes.push({
           x: fruit.x,
           y: fruit.y,
-          radius: fruit.radius * (1.2 + Math.random() * 0.4),
+          radius: fruit.radius * (1.25 + Math.random() * 0.45),
           color: fruit.type.juice,
-          alpha: 0.42,
-          blobs: Array.from({ length: 6 }, () => ({
+          alpha: 0.48,
+          blobs: Array.from({ length: 8 }, () => ({
             ang: Math.random() * Math.PI * 2,
-            dist: fruit.radius * (0.5 + Math.random() * 0.8),
-            r: 5 + Math.random() * 9
+            dist: fruit.radius * (0.45 + Math.random() * 0.9),
+            r: 4 + Math.random() * 10
           }))
         });
 
-        for (let p = 0; p < 18; p++) {
+        for (let p = 0; p < 22; p++) {
           const pAng = Math.random() * Math.PI * 2;
-          const speed = 90 + Math.random() * 280;
+          const speed = 95 + Math.random() * 290;
           particles.push({
             x: fruit.x,
             y: fruit.y,
             vx: Math.cos(pAng) * speed,
-            vy: Math.sin(pAng) * speed - 40,
-            gravity: 650,
-            size: 3.5 + Math.random() * 5,
-            color: p % 2 === 0 ? fruit.type.juice : fruit.type.inner,
-            life: 0.55 + Math.random() * 0.25,
-            maxLife: 0.8
+            vy: Math.sin(pAng) * speed - 45,
+            gravity: 680,
+            size: 3.5 + Math.random() * 5.5,
+            color: p % 3 === 0 ? fruit.type.inner : fruit.type.juice,
+            life: 0.55 + Math.random() * 0.28,
+            maxLife: 0.83
           });
         }
 
@@ -1515,7 +1509,7 @@
       }
 
       /* =========================================================
-         8. RENDERING FUNCTIONS
+         8. REALISTIC ROUND 3D FRUIT & BOMB RENDERING
       ========================================================= */
       function drawBackground() {
         const theme = getCurrentTheme();
@@ -1552,55 +1546,286 @@
         }
       }
 
-      function drawFruitWhole(type, x, y, radius, rot) {
+      // Menggambar buah bulat penuh 3D dengan tekstur kulit nyata & kilau cahaya
+      function drawFruitWhole(type, x, y, r, rot) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
 
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-        ctx.shadowBlur = 12;
-        ctx.shadowOffsetY = 6;
+        // Bayangan 3D melingkar
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 8;
 
-        ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        ctx.fillStyle = type.outer;
-        ctx.fill();
+        if (type.id === 'watermelon') {
+          // Semangka bulat penuh
+          const baseGrad = ctx.createRadialGradient(-r * 0.34, -r * 0.34, r * 0.08, 0, 0, r);
+          baseGrad.addColorStop(0, '#65a30d');
+          baseGrad.addColorStop(0.55, '#15803d');
+          baseGrad.addColorStop(1, '#052e16');
 
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = baseGrad;
+          ctx.fill();
 
-        ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.84, 0, Math.PI * 2);
-        ctx.fillStyle = type.inner;
-        ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
 
-        ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.32, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-        ctx.fill();
-
-        if (type.seeds) {
-          ctx.fillStyle = '#1e1b18';
-          const seedCount = 6;
-          for (let s = 0; s < seedCount; s++) {
-            const a = (s / seedCount) * Math.PI * 2;
-            ctx.save();
-            ctx.rotate(a);
+          // Loreng-loreng semangka melengkung mengikuti bentuk bola
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = '#064e3b';
+          ctx.lineWidth = r * 0.14;
+          ctx.lineCap = 'round';
+          for (let s = -2; s <= 2; s++) {
             ctx.beginPath();
-            ctx.ellipse(radius * 0.55, 0, 3.2, 1.8, 0, 0, Math.PI * 2);
+            const offset = s * (r * 0.36);
+            ctx.moveTo(-r, offset);
+            ctx.bezierCurveTo(-r * 0.3, offset - 9, r * 0.3, offset + 9, r, offset);
+            ctx.stroke();
+          }
+
+          // Kilau basah bola semangka
+          const shine = ctx.createRadialGradient(-r * 0.35, -r * 0.38, 2, -r * 0.35, -r * 0.38, r * 0.55);
+          shine.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+          shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = shine;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.restore();
+
+          // Tangkai kecil keriting di atas
+          ctx.strokeStyle = '#3f6212';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.98);
+          ctx.quadraticCurveTo(8, -r * 1.18, 13, -r * 1.12);
+          ctx.stroke();
+
+        } else if (type.id === 'orange') {
+          // Jeruk bulat penuh dengan pori kulit nyata
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r);
+          grad.addColorStop(0, '#fdba74');
+          grad.addColorStop(0.35, '#f97316');
+          grad.addColorStop(0.85, '#c2410c');
+          grad.addColorStop(1, '#7c2d12');
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = 'rgba(124, 45, 18, 0.25)';
+          for (let i = 0; i < 42; i++) {
+            const ang = (i * 137.5) * (Math.PI / 180);
+            const dist = Math.sqrt(i / 42) * (r * 0.9);
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * dist, Math.sin(ang) * dist, 1.15, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
+          }
+
+          const shine = ctx.createRadialGradient(-r * 0.35, -r * 0.35, 1, -r * 0.35, -r * 0.35, r * 0.5);
+          shine.addColorStop(0, 'rgba(255, 255, 255, 0.48)');
+          shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = shine;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.restore();
+
+          // Kelopak & daun jeruk
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.88, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(9, -r * 0.96, 10, 4.5, -0.35, 0, Math.PI * 2);
+          ctx.fillStyle = '#16a34a';
+          ctx.fill();
+
+        } else if (type.id === 'apple') {
+          // Apel bulat penuh mengilap dengan gradasi merah-kuning alami
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r);
+          grad.addColorStop(0, '#fca5a5');
+          grad.addColorStop(0.28, '#ef4444');
+          grad.addColorStop(0.78, '#b91c1c');
+          grad.addColorStop(1, '#7f1d1d');
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.save();
+          ctx.clip();
+          // Semburat kuning alami apel Fuji
+          const blush = ctx.createRadialGradient(r * 0.38, r * 0.25, 2, r * 0.38, r * 0.25, r * 0.65);
+          blush.addColorStop(0, 'rgba(250, 204, 21, 0.38)');
+          blush.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = blush;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+
+          // Bintik-bintik lentisel halus kulit apel
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
+          for (let i = 0; i < 20; i++) {
+            const ang = (i * 97) * (Math.PI / 180);
+            const dist = (0.22 + (i % 5) * 0.14) * r;
+            ctx.beginPath();
+            ctx.arc(Math.cos(ang) * dist, Math.sin(ang) * dist, 1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Kilau cahaya tajam
+          const shine = ctx.createRadialGradient(-r * 0.35, -r * 0.34, 1, -r * 0.35, -r * 0.34, r * 0.46);
+          shine.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
+          shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = shine;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.restore();
+
+          // Cekungan tangkai atas
+          ctx.strokeStyle = 'rgba(69, 10, 10, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.78, r * 0.22, 0.25, Math.PI - 0.25);
+          ctx.stroke();
+
+          // Tangkai kayu & daun hijau
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.78);
+          ctx.quadraticCurveTo(3, -r * 1.06, 8, -r * 1.16);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(11, -r * 1.04, 11, 5, -0.45, 0, Math.PI * 2);
+          ctx.fillStyle = '#15803d';
+          ctx.fill();
+
+        } else if (type.id === 'melon') {
+          // Melon kuning/emas bulat penuh dengan tekstur jaring halus
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r);
+          grad.addColorStop(0, '#fef9c3');
+          grad.addColorStop(0.35, '#facc15');
+          grad.addColorStop(0.85, '#ca8a04');
+          grad.addColorStop(1, '#854d0e');
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.save();
+          ctx.clip();
+          // Garis guratan alami kulit melon
+          ctx.strokeStyle = 'rgba(133, 77, 14, 0.22)';
+          ctx.lineWidth = 1.4;
+          for (let g = -2; g <= 2; g++) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.abs(g) * (r * 0.32) + r * 0.15, r, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          const shine = ctx.createRadialGradient(-r * 0.35, -r * 0.35, 1, -r * 0.35, -r * 0.35, r * 0.5);
+          shine.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+          shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = shine;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+          ctx.restore();
+
+          // Tangkai kecil
+          ctx.strokeStyle = '#713f12';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.96);
+          ctx.lineTo(0, -r * 1.12);
+          ctx.stroke();
+
+        } else if (type.id === 'kiwi') {
+          // Buah kiwi bulat penuh dengan tekstur bulu halus alami
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r);
+          grad.addColorStop(0, '#b45309');
+          grad.addColorStop(0.55, '#78350f');
+          grad.addColorStop(1, '#451a03');
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          // Serabut bulu halus melingkar di seluruh permukaan bola kiwi
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.28)';
+          ctx.lineWidth = 1.1;
+          for (let i = 0; i < 48; i++) {
+            const ang = (i / 48) * Math.PI * 2;
+            const d = r * (0.25 + (i % 4) * 0.17);
+            const px = Math.cos(ang) * d;
+            const py = Math.sin(ang) * d;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px + Math.cos(ang + 0.4) * 3.5, py + Math.sin(ang + 0.4) * 3.5);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+        } else if (type.id === 'coconut') {
+          // Kelapa bulat penuh berserat dengan 3 mata kelapa khas
+          const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.08, 0, 0, r);
+          grad.addColorStop(0, '#78350f');
+          grad.addColorStop(0.6, '#451a03');
+          grad.addColorStop(1, '#1c0a00');
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.save();
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(180, 83, 9, 0.35)';
+          ctx.lineWidth = 1.3;
+          for (let i = -5; i <= 5; i++) {
+            ctx.beginPath();
+            ctx.moveTo(-r, i * 6);
+            ctx.quadraticCurveTo(0, i * 6 + 5, r, i * 6 - 3);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Tiga mata kelapa gelap
+          ctx.fillStyle = '#1c0a00';
+          const eyes = [[-7, -6], [7, -6], [0, 5]];
+          for (const [ex, ey] of eyes) {
+            ctx.beginPath();
+            ctx.arc(ex, ey, 3.6, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
-
-        ctx.beginPath();
-        ctx.ellipse(-radius * 0.32, -radius * 0.34, radius * 0.28, radius * 0.14, -Math.PI / 4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.fill();
 
         ctx.restore();
       }
 
+      // Menggambar belahan buah setelah terpotong (memperlihatkan daging buah dalam yang detail)
       function drawFruitHalf(half) {
         const { type, x, y, rot, side, alpha } = half;
         const r = type.radius;
@@ -1612,16 +1837,117 @@
         const startAng = side === 1 ? 0 : Math.PI;
         const endAng = side === 1 ? Math.PI : Math.PI * 2;
 
+        // Lapisan kulit luar
         ctx.beginPath();
         ctx.arc(0, 0, r, startAng, endAng);
         ctx.closePath();
         ctx.fillStyle = type.outer;
         ctx.fill();
 
+        if (type.id === 'watermelon') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#dcfce7';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.81, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#f43f5e';
+          ctx.fill();
+
+          ctx.fillStyle = '#1c1917';
+          const seedAngles = side === 1 ? [0.4, 0.9, 1.4, 1.8, 2.3, 2.7] : [3.5, 4.0, 4.5, 4.9, 5.4, 5.8];
+          for (const sa of seedAngles) {
+            ctx.save();
+            ctx.rotate(sa);
+            ctx.beginPath();
+            ctx.ellipse(r * 0.52, 0, 3.3, 1.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+        } else if (type.id === 'orange' || type.id === 'melon') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#fefce8';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.82, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = type.inner;
+          ctx.fill();
+
+          ctx.strokeStyle = '#fefce8';
+          ctx.lineWidth = 2;
+          const segCount = 5;
+          for (let s = 1; s < segCount; s++) {
+            const a = startAng + (s / segCount) * Math.PI;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(a) * r * 0.82, Math.sin(a) * r * 0.82);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.14, startAng, endAng);
+          ctx.fillStyle = '#fefce8';
+          ctx.fill();
+
+        } else if (type.id === 'kiwi') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#84cc16';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.34, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#ecfccb';
+          ctx.fill();
+
+          ctx.fillStyle = '#1c1917';
+          for (let s = 1; s <= 9; s++) {
+            const a = startAng + (s / 10) * Math.PI;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * r * 0.48, Math.sin(a) * r * 0.48, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+        } else if (type.id === 'coconut') {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.84, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.52, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fill();
+
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, startAng, endAng);
+          ctx.closePath();
+          ctx.fillStyle = type.inner;
+          ctx.fill();
+
+          ctx.fillStyle = '#451a03';
+          const a = startAng + Math.PI * 0.5;
+          ctx.beginPath();
+          ctx.ellipse(Math.cos(a) * r * 0.25, Math.sin(a) * r * 0.25, 2.5, 1.5, a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.84, startAng, endAng);
         ctx.closePath();
-        ctx.fillStyle = type.inner;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
         ctx.fill();
 
         ctx.restore();
@@ -1871,7 +2197,7 @@
 
         if (gameState === 'MENU') {
           ctx.save();
-          ctx.globalAlpha = 0.28;
+          ctx.globalAlpha = 0.36;
           for (const mf of menuFruits) {
             drawFruitWhole(mf.type, mf.x, mf.y, mf.type.radius * mf.scale, mf.rot);
           }
@@ -1917,6 +2243,10 @@
           ctx.fillStyle = p.color;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+          ctx.beginPath();
+          ctx.arc(p.x - p.size * 0.28, p.y - p.size * 0.28, p.size * 0.32, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
