@@ -24,13 +24,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Add Android Platform & Sync
+      - name: Install Dependencies & Asset Tool
         run: |
-          npx cap add android
-          npx cap sync android
+          npm install
+          npm install -D @capacitor/assets
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Generate Android App Icons
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#060f20'
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
 
       - name: Force Portrait Orientation in AndroidManifest
         run: |
